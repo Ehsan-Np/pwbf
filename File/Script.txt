@@ -1,0 +1,74 @@
+
+using System.Collections.Generic;
+using Pw_1800;
+using System;
+using System.Collections;
+using System.Collections.Generic;
+
+namespace AIMS.Script
+{
+	public partial class Program
+	{
+		public int Main()
+		{
+			
+			return 0;
+		}
+		
+		//##################################################
+		// ??????? ??? ?? ??????
+		public static void ProcessOneDay(ref Daywork day )
+		{
+
+		
+		
+		} 
+		//##################################################
+		// ??????? ??? ?? ??? ???
+		public static void ListProcess(ref Report2 REPORT )
+		{
+		
+		
+		} 
+	//@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+		
+		public static void SetShift(ref Daywork day)
+		{
+		  if( day.isfreeday &&  !day.employee.myGroup.Name.Contains("‰êÂ»«‰" )) 
+		  {
+		     if(day.employee.myGroup.Name.Contains("—Ê“ﬂ«—"))
+		     {
+	    	try{
+		        day.myshift=Shift.Select_bylist
+		       ("select * from shift where Name='Free_D'")[0];
+		        
+		       }
+		      catch(Exception ex) 
+		         { 
+		         Utility.ShowERROR(ex,"‘Ì›  ¯Free_D ÊÃÊœ ‰œ«—œ") ; 
+		         }
+		         return;
+	         }
+	         //--------------------
+	         if(day.employee.myGroup.Name.Contains("‘»ﬂ«—"))
+		     {
+	    	try{
+		        day.myshift=Shift.Select_bylist
+		       ("select * from shift where Name='Free_S'")[0];
+		        
+		       }
+		      catch(Exception ex) 
+		         { 
+		         Utility.ShowERROR(ex,"‘Ì›  ¯Free_S ÊÃÊœ ‰œ«—œ") ; 
+		         }
+		         return;
+	         }
+		
+		
+		}
+		//@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+		
+	}
+	//@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+  }
+}
